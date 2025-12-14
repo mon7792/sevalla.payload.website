@@ -1,0 +1,12 @@
+services:
+  WEBSITE_DB:
+    image: postgres:16
+    container_name: WEBSITE_DB
+    env_file:
+      - .env.website.db
+    ports:
+      - "5432:5432"
+    volumes:
+      - website_data:/var/lib/postgresql/data
+volumes:
+  website_data:
